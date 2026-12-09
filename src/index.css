@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-mono-ipa {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* 3D Flashcard Flip Mechanics */
+.flashcard-scene {
+  perspective: 1200px;
+}
+
+.flashcard-body {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.flashcard-body.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-face-front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.flashcard-face-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+.flashcard-face-visible {
+  z-index: 2;
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.flashcard-face-hidden {
+  z-index: 1;
+  visibility: hidden;
+  transition: visibility 0s linear 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-body {
+    transition: transform 0.12s linear;
+  }
+
+  .flashcard-face-visible {
+    transition: visibility 0s linear 0s;
+  }
+
+  .flashcard-face-hidden {
+    transition: visibility 0s linear 0.08s;
+  }
+}
